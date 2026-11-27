@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import { prisma } from './prisma.js';
 
 export async function seedProdi() {
@@ -63,8 +64,9 @@ export async function seedProdi() {
   await prisma.prodi.createMany({
     data: prodi.map((item, index) => {
       return {
-        id: Number(index + 1),
-        kode_prodi: Number(item.kode_prodi),
+        id: randomUUID(),
+        // id: Number(index + 1),
+        kode_prodi: item.kode_prodi,
         nama: item.nama,
         singkatan: item.singkatan,
         jenjang: item.jenjang,
@@ -73,5 +75,6 @@ export async function seedProdi() {
         updatedAt: date.toISOString(),
       };
     }),
+    skipDuplicates: true,
   });
 }

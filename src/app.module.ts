@@ -8,6 +8,8 @@ import { RegistrasiModule } from './registrasi/registrasi.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { TahunAjaranModule } from './tahun_ajaran/tahun-ajaran.module.js';
 import { UsersModule } from './users/users.module.js';
+import { KelasModule } from './kelas/kelas.module.js';
+import { ProdiModule } from './prodi/prodi.module.js';
 
 @Module({
   imports: [
@@ -20,6 +22,8 @@ import { UsersModule } from './users/users.module.js';
     AuthModule,
     ConfigModule.forRoot({ isGlobal: true, envFilePath: '.env' }),
     UsersModule,
+    KelasModule,
+    ProdiModule,
   ],
   controllers: [],
   providers: [],

@@ -1,20 +1,16 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
 import { SekolahService } from './sekolah.service.js';
-import { SekolahRequest } from '../models/sekolah.model.js';
-import { createSekolahSchema } from './sekolah.validation.schema.js';
-import { ZodValidationPipe } from '../common/pipes/validation.pipe.js';
+import { CreateSekolahDto } from './dto/create-sekolah.dto.js';
 @Controller('/api/sekolah')
 export class SekolahController {
   constructor(private sekolahService: SekolahService) {}
   @Get()
-  sekolah() {
+  findAll() {
     return this.sekolahService.sekolah();
   }
 
   @Post()
-  createSekolah(
-    @Body(new ZodValidationPipe(createSekolahSchema)) sekolah: SekolahRequest,
-  ) {
+  create(@Body() sekolah: CreateSekolahDto) {
     return this.sekolahService.createSekolah(sekolah);
   }
 }

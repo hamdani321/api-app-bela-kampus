@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import { prisma } from './prisma.js';
 
 export async function seedKelas() {
@@ -78,7 +79,9 @@ export async function seedKelas() {
   await prisma.kelas.createMany({
     data: kelas.map((item) => {
       return {
-        id: Number(item.id),
+        id: randomUUID(),
+        kode_kelas: item.id,
+        // id: Number(item.id),
         nama: item.nama,
         prodi_id: item.prodi_id,
         dosen_id: item.dosen_id,

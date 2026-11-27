@@ -1,10 +1,10 @@
 import { RegistrasiStatus, RegistrasiTipe } from '../generated/prisma/enums.js';
 
 export class Registrasi {
-  id: number;
-  portal_id: number;
-  sekolah_id: number;
-  nim_mahasiswa: number;
+  id: string;
+  portal_id: string;
+  sekolah_id: string;
+  nim_mahasiswa: string;
   tipe: RegistrasiTipe;
   status: RegistrasiStatus;
   createdAt: string;

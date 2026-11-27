@@ -1,16 +1,4 @@
-import { JenisKelamin } from '../generated/prisma/enums.js';
-
-export class Mahasiswa {
-  id: number;
-  nama: string;
-  email: string;
-  nim: string;
-  kode_prodi: number;
-  kelas_id: number;
-  jenis_kelamin: JenisKelamin;
-  createdAt?: Date | null;
-  updatedAt?: Date | null;
-}
+import { Mahasiswa } from '../mahasiswa/entities/mahasiswa.entity.js';
 
 export class MahasiswaResponse {
   message: string;

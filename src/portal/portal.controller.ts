@@ -8,32 +8,34 @@ import {
   UsePipes,
 } from '@nestjs/common';
 import { PortalService } from './portal.service.js';
-import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { CurrentUser } from '../common/decorators/current-user.decorator.js';
+import { JwtAuthGuard } from '../common/guards/jwt-auth.guard.js';
 import type { UserTokenPayload } from '../models/users.model.js';
-import { ZodValidationPipe } from '../common/pipes/validation.pipe.js';
-import { REGISTER_PORTAL_SCHEMA } from './portal.validation.js';
 import type { RegistrasiPortalRequest } from '../models/portal.model.js';
+import { CreatePortalDto } from './dto/create-portal.dto.js';
+import { RegistrasiPortalDto } from './dto/registrasi-portal.dto.js';
 
 @Controller('/api/portal')
+@UseGuards(JwtAuthGuard)
 export class PortalController {
   constructor(private readonly portalService: PortalService) {}
 
   @Get()
-  async portal() {
+  async findAll() {
     return this.portalService.portal();
   }
 
+  @Post()
+  create(@Body() request: CreatePortalDto) {
+    return this.portalService.createPortal(request);
+  }
+
   @Post('/register')
-  @UseGuards(JwtAuthGuard)
-  // @UsePipes(new ZodValidationPipe(REGISTER_PORTAL_SCHEMA))
   registerPortal(
-    @Body() data: RegistrasiPortalRequest,
+    @Body() data: RegistrasiPortalDto,
+    // @Body() data: RegistrasiPortalRequest,
     @CurrentUser() user: UserTokenPayload,
   ) {
-    console.log(data);
-    console.log(user);
-
     return this.portalService.register(user, data);
   }
 

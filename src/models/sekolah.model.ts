@@ -1,36 +1,20 @@
-export class Sekolah {
-  id: number = 0;
-  npsn: string = '';
-  nama: string = '';
-  email: string = '';
-  alamat: string = '';
-  telepon: string = '';
-  latitude: string = '';
-  longitude: string = '';
-  namaKepsek: string = '';
-  createdAt: string = '';
-  updatedAt: string = '';
-}
-export class SekolahResponse {
-  message: string = '';
-  data?: Sekolah[] | null;
-  constructor(message: string, data: any) {
-    this.message = message;
-    this.data = data;
-  }
-}
+// import { Sekolah } from '../sekolah/entities/sekolah.entity.js';
 
-export class SekolahRequest {
-  nama: string;
+// export class SekolahResponse {
+//   message: string = '';
+//   data?: Sekolah[] | null;
+//   constructor(message: string, data: any) {
+//     this.message = message;
+//     this.data = data;
+//   }
+// }
 
-  npsn: string;
-  email: string;
-
-  alamat: string;
-
-  telepon: string;
-
-  latitude: string;
-
-  longitude: string;
-}
+// export class SekolahRequest {
+//   nama: string;
+//   npsn: string;
+//   email: string;
+//   alamat: string;
+//   telepon: string;
+//   latitude: string;
+//   longitude: string;
+// }

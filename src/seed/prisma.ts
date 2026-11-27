@@ -16,11 +16,20 @@ export { prisma };
 async function main() {
   console.log('Memulai seeding....');
 
+  console.log('Seeding Kelas');
   await seedKelas();
-  await seedMahasiswa();
-  await seedUsers();
+
+  console.log('Seeding Prodi');
   await seedProdi();
+
+  console.log('Seeding User');
+  await seedUsers();
+
+  console.log('Seeding Sekolah');
   await seedSekolah();
+
+  console.log('Seeding Mahasiswa');
+  await seedMahasiswa();
 
   console.log('Seeding selesai....');
 }

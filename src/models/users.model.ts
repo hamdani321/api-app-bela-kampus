@@ -1,10 +1,10 @@
 import { role_users } from '../generated/prisma/client.js';
-import { Mahasiswa } from './mahasiswa.model.js';
+import { Mahasiswa } from '../mahasiswa/entities/mahasiswa.entity.js';
 
 export interface UserTokenPayload {
-  id: number;
+  id: string;
   email: string;
   name: string;
   roles: role_users[];
-  mahasiswa: Mahasiswa;
+  mahasiswa?: Mahasiswa | null;
 }

@@ -18,20 +18,23 @@ enum JenisKelamin {
 }
 
 model mahasiswa {
-  id Int @id
+  id String @id @db.VarChar(100)
   nama String @db.VarChar(100)
-  email String @db.VarChar(100) @unique
   nim String  @db.VarChar(100) @unique
-  kode_prodi Int
-  kelas_id Int
+  email String @db.VarChar(100) @unique
+  kode_prodi String @db.VarChar(100)
+  kode_kelas String @db.VarChar(100)
   jenis_kelamin JenisKelamin
   createdAt DateTime?
   updatedAt DateTime?
-  kelas kelas @relation(fields: [kelas_id], references: [id])
+
+  //relasi
+  kelas kelas @relation(fields: [kode_kelas], references: [kode_kelas])
   prodi prodi @relation(fields: [kode_prodi], references: [kode_prodi])
   registrasi_anggota registrasi_anggota[]
   registrasi registrasi[]
-  user users?
+  user users @relation(fields: [email], references: [email])
+  
   @@map("mahasiswa")
 }
 
@@ -41,40 +44,47 @@ enum StatusPortal {
 }
 
 model portal {
-  id Int @id
-  tahun_ajaran_id Int
+  id String @id @db.VarChar(100)
+  tahun_ajaran_id String
   waktu_mulai DateTime
   waktu_selesai DateTime
   status StatusPortal
   createdAt DateTime?
   updatedAt DateTime?
+
+  //relasi
   registrasi registrasi[]
   tahun_ajaran tahun_ajaran @relation(fields: [tahun_ajaran_id], references: [id])
-
   @@map("portal")
 }
 
 model kelas {
-  id Int @id
+  id String @id @db.VarChar(100)
+  kode_kelas String @unique
   nama String @db.VarChar(100)
   prodi_id String @db.VarChar(100)
   dosen_id String @db.VarChar(100)
   createdAt DateTime?
   updatedAt DateTime?
+  //relasi
   mahasiswa mahasiswa[]
+  prodi prodi @relation(fields: [prodi_id], references: [kode_prodi])
   @@map("kelas")
 }
 
 model prodi {
-  id Int @id
-  kode_prodi Int @unique
+  id String @id @db.VarChar(100)
+  kode_prodi String @unique
   nama String @db.VarChar(100)
   singkatan String @db.VarChar(100)
   jenjang String @db.VarChar(100)
   kaprodi String @db.VarChar(100)
   createdAt DateTime?
   updatedAt DateTime?
+
+  //relasi
   mahasiswa mahasiswa[]
+  kelas kelas[]
   @@map("prodi")
 }
 
@@ -89,17 +99,18 @@ enum RegistrasiStatus {
 }
 
 model registrasi {
-  id Int @id @default(autoincrement())
-  portal_id Int
-  sekolah_id Int
+  id String @id @db.VarChar(100)
+  portal_id String
+  sekolah_id String
   nim_mahasiswa String
   tipe RegistrasiTipe
   status RegistrasiStatus
   createdAt DateTime?
   updatedAt DateTime?
+
+  //relasi
   registrasi_anggota registrasi_anggota[]
   portal portal @relation(fields: [portal_id], references: [id])
-
   mahasiswa mahasiswa @relation(fields: [nim_mahasiswa], references: [nim])
   sekolah sekolah @relation(fields: [sekolah_id], references: [id])
 
@@ -107,20 +118,21 @@ model registrasi {
 }
 
 model registrasi_anggota {
-  id Int @id @default(autoincrement())
-  registrasi_id Int
-  portal_id Int
+  id String @id @db.VarChar(100)
+  registrasi_id String
+  portal_id String
   nim_mahasiswa String
   createdAt DateTime?
   updatedAt DateTime?
+  //relasi
   registrasi registrasi @relation(fields: [registrasi_id], references: [id])
   mahasiswa mahasiswa @relation(fields: [nim_mahasiswa], references: [nim])
   @@map("registrasi_anggota")
 }
 
 model report_kegiatan {
-  id Int @id
-  registrasi_id Int
+  id String @id @db.VarChar(100)
+  registrasi_id String
   nim_mahasiswa String
   nama_pic String @db.VarChar(100)
   nomor_hp_pic String @db.VarChar(100)
@@ -133,7 +145,7 @@ model report_kegiatan {
 }
 
 model sekolah {
-  id Int @id @default(autoincrement())
+  id String @id @db.VarChar(100)
   npsn String @db.VarChar(100) @unique
   nama String @db.VarChar(100)
   email String @db.VarChar(100) @unique
@@ -144,7 +156,7 @@ model sekolah {
   namaKepsek String? @db.VarChar(100)
   createdAt DateTime?
   updatedAt DateTime?
-
+  //relasi
   registrasi registrasi[]
   @@map("sekolah")
 }
@@ -154,7 +166,7 @@ enum TahunAjaranJenis {
   Genap
 }
 model tahun_ajaran {
-  id Int @id
+  id String @id @db.VarChar(100)
   nama String @db.VarChar(100)
   tahun Int @default(0)
   jenis TahunAjaranJenis
@@ -166,12 +178,15 @@ model tahun_ajaran {
 }
 
 model users {
- id Int @id
+ id String @id @db.VarChar(100)
  name String @db.VarChar(100)
  email String @db.VarChar(100) @unique
  password String @db.VarChar(100)
+
+ //relasi
  roles role_users[]
- mahasiswa mahasiswa @relation(fields: [email], references: [email])
+ mahasiswa mahasiswa?
+//  mahasiswa mahasiswa @relation(fields: [email], references: [email])
 }
 
 enum Roles {
@@ -179,8 +194,10 @@ enum Roles {
   MAHASISWA
 }
 model role_users {
-  id Int @id
-  user_id Int
+  id String @id @db.VarChar(100)
+  user_id String
   role Roles
+
+  //relasi
   user users @relation(fields: [user_id], references: [id])
 }

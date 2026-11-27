@@ -1,8 +1,8 @@
 import { Body, Controller, Get, Post, Res, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './auth.dto.js';
-import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
-import { CurrentUser } from './decorators/current-user.decorator.js';
+import { JwtAuthGuard } from '../common/guards/jwt-auth.guard.js';
+import { CurrentUser } from '../common/decorators/current-user.decorator.js';
 import type { Response } from 'express';
 
 @Controller('/api/auth')
@@ -17,12 +17,11 @@ export class AuthController {
     const resultLogin = await this.authService.login(body);
     response.cookie('access_token', resultLogin.access_token, {
       httpOnly: true,
-      secure: false,
+      secure: true,
       sameSite: 'lax',
       path: '/',
       maxAge: 60 * 60 * 1000,
     });
-    // response.json(resultLogin);
     return resultLogin;
   }
 
