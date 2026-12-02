@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Param } from '@nestjs/common';
 import { RegistrasiService } from './registrasi.service.js';
 
 @Controller('/api/registrasi')
@@ -7,5 +7,10 @@ export class RegistrasiController {
   @Get()
   registrasi() {
     return this.registrasiService.registrasi();
+  }
+
+  @Get('/:id')
+  find(@Param('id') id: string) {
+    return this.registrasiService.findRegistrasi(id);
   }
 }

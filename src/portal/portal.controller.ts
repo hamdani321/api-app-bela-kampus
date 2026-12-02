@@ -4,7 +4,9 @@ import {
   Get,
   Param,
   Post,
+  UploadedFiles,
   UseGuards,
+  UseInterceptors,
   UsePipes,
 } from '@nestjs/common';
 import { PortalService } from './portal.service.js';
@@ -14,6 +16,9 @@ import type { UserTokenPayload } from '../models/users.model.js';
 import type { RegistrasiPortalRequest } from '../models/portal.model.js';
 import { CreatePortalDto } from './dto/create-portal.dto.js';
 import { RegistrasiPortalDto } from './dto/registrasi-portal.dto.js';
+import { FilesInterceptor } from '@nestjs/platform-express';
+import { uploadOptions } from '../common/config/upload.config.js';
+import { CreateReportDto } from './dto/create-report.dto.js';
 
 @Controller('/api/portal')
 @UseGuards(JwtAuthGuard)
@@ -33,19 +38,16 @@ export class PortalController {
   @Post('/register')
   registerPortal(
     @Body() data: RegistrasiPortalDto,
-    // @Body() data: RegistrasiPortalRequest,
     @CurrentUser() user: UserTokenPayload,
   ) {
     return this.portalService.register(user, data);
   }
 
-  @UseGuards(JwtAuthGuard)
   @Get('/active')
   async getActivePortal(@CurrentUser() user: UserTokenPayload) {
     return this.portalService.getActivePortal(user);
   }
 
-  @UseGuards(JwtAuthGuard)
   @Get('/data-form/:portalId')
   getDataFormRegistrasi(@Param('portalId') portalId: string) {
     return this.portalService.getDataFormRegistrasi(portalId);
@@ -54,5 +56,15 @@ export class PortalController {
   @Get('/:id')
   async getDetailPortal(@Param('id') id: string) {
     return this.portalService.getDetailPortal(id);
+  }
+
+  @Post('/registrasi/create-report')
+  @UseInterceptors(FilesInterceptor('foto[]', 10, uploadOptions))
+  createReport(
+    @Body() body: CreateReportDto,
+    @UploadedFiles() files: Express.Multer.File[],
+    @CurrentUser() user: UserTokenPayload,
+  ) {
+    return this.portalService.createReport(body, files, user);
   }
 }

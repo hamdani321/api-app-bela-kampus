@@ -113,7 +113,7 @@ model registrasi {
   portal portal @relation(fields: [portal_id], references: [id])
   mahasiswa mahasiswa @relation(fields: [nim_mahasiswa], references: [nim])
   sekolah sekolah @relation(fields: [sekolah_id], references: [id])
-
+  report_kegiatan report_kegiatan [] 
   @@map("registrasi")
 }
 
@@ -136,12 +136,27 @@ model report_kegiatan {
   nim_mahasiswa String
   nama_pic String @db.VarChar(100)
   nomor_hp_pic String @db.VarChar(100)
-  foto String @db.VarChar(100)
-  video String @db.VarChar(100)
+  video String? @db.VarChar(100)
   deskripsi String @db.Text()
   createdAt DateTime?
   updatedAt DateTime?
+
+  //relasi
+  registrasi registrasi @relation(fields: [registrasi_id], references: [id])
+foto_kegiatan foto_kegiatan[] 
   @@map("report_kegiatan")
+}
+
+model foto_kegiatan {
+  id String @id @db.VarChar(100)
+  report_kegiatan_id String @db.VarChar(100)
+  path String @db.VarChar(100)
+  createdAt DateTime?
+  updatedAt DateTime?
+
+  //relasi
+  report_kegiatan report_kegiatan @relation(fields: [report_kegiatan_id], references: [id])
+@@map("foto_kegiatan")
 }
 
 model sekolah {

@@ -5,6 +5,7 @@ import { UserTokenPayload } from '../models/users.model.js';
 import { RegistrasiTipe, StatusPortal } from '../generated/prisma/enums.js';
 import { randomUUID } from 'crypto';
 import { CreatePortalDto } from './dto/create-portal.dto.js';
+import { CreateReportDto } from './dto/create-report.dto.js';
 
 @Injectable()
 export class PortalService {
@@ -119,6 +120,11 @@ export class PortalService {
         tahun_ajaran: true,
         registrasi: {
           include: {
+            portal: {
+              include: {
+                tahun_ajaran: true,
+              },
+            },
             mahasiswa: true,
             registrasi_anggota: true,
           },
@@ -163,5 +169,44 @@ export class PortalService {
         registrasi_anggota: registrasiAnggota,
       },
     };
+  }
+
+  async createReport(
+    body: CreateReportDto,
+    dataFiles: Express.Multer.File[],
+    user: UserTokenPayload,
+  ) {
+    try {
+      const report = await this.prismaClientService.report_kegiatan.create({
+        data: {
+          id: randomUUID(),
+          registrasi_id: body.registrasi_id,
+          nim_mahasiswa: user?.mahasiswa?.nim ?? '',
+          nama_pic: body.nama_pic,
+          nomor_hp_pic: body.nomor_hp_pic,
+          deskripsi: body.deskripsi,
+          video: body.link_video ?? null,
+        },
+      });
+
+      const files = await this.prismaClientService.foto_kegiatan.createMany({
+        data: dataFiles.map((itemFile) => {
+          return {
+            id: randomUUID(),
+            report_kegiatan_id: report.id,
+            path: itemFile.path,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+          };
+        }),
+      });
+      return {
+        message: 'Report kegiatan berhasil dibuat!',
+        data: {
+          report_kegiatan: report,
+          files: files,
+        },
+      };
+    } catch (error: any) {}
   }
 }

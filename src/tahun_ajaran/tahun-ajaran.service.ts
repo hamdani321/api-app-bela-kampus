@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaClientService } from '../common/prisma.client.service.js';
 import { CreateTahunAjaranDto } from './dto/create-tahun-ajaran.dto.js';
 import { randomUUID } from 'crypto';
@@ -16,23 +16,35 @@ export class TahunAjaranService {
   }
 
   async createTahunAjaran(request: CreateTahunAjaranDto) {
-    const tahunAjaran = await this.prismaClientService.tahun_ajaran.create({
-      data: {
-        id: randomUUID(),
-        nama: request.nama,
-        tahun: request.tahun,
-        jenis:
-          request.tipe == 'GANJIL'
-            ? TahunAjaranJenis.Ganjil
-            : TahunAjaranJenis.Genap,
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      },
-    });
+    console.log(typeof request.tahun);
 
-    return {
-      message: 'Berhasil simpan tahun ajaran!',
-      data: tahunAjaran,
-    };
+    try {
+      const tahunAjaran = await this.prismaClientService.tahun_ajaran.create({
+        data: {
+          id: randomUUID(),
+          nama: request.nama,
+          tahun: Number(request.tahun),
+          jenis:
+            request.tipe == 'GANJIL'
+              ? TahunAjaranJenis.Ganjil
+              : TahunAjaranJenis.Genap,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        },
+      });
+
+      return {
+        message: 'Berhasil simpan tahun ajaran!',
+        data: tahunAjaran,
+      };
+    } catch (error: any) {
+      throw new HttpException(
+        {
+          message: 'Something wrong!',
+          errors: error.message,
+        },
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
   }
 }

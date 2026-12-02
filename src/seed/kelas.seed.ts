@@ -81,7 +81,6 @@ export async function seedKelas() {
       return {
         id: randomUUID(),
         kode_kelas: item.id,
-        // id: Number(item.id),
         nama: item.nama,
         prodi_id: item.prodi_id,
         dosen_id: item.dosen_id,

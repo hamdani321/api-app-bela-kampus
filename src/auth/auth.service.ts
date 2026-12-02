@@ -43,12 +43,13 @@ export class AuthService {
     console.log(tokenPayload);
 
     const token = await this.jwtService.signAsync(tokenPayload);
-
     return {
       data: {
         id: user.id,
         email: user.email,
         name: user.name,
+        mahasiswa: user.mahasiswa,
+        roles: user.roles,
       },
       access_token: token,
       token_type: 'Bearer',
